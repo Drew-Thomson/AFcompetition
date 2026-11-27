@@ -46,9 +46,9 @@ User-configurable parameters include:
 
 ## Pipeline Operations
 
-1. **Generation**: Runs `colabfold_batch` to generate model ensembles in isolated subdirectories.
-2. **Analysis**: Filters generated models by `MIN_PLDDT`. Optimizes an interface heavy-atom distance threshold (2.0 Å to 8.0 Å) to maximize discrimination of singly bound states. 
-3. **Visualization**: Tallies binding states, lists output files for each state, and renders the highest-confidence winning structure inline using `py3Dmol`.
+1. **Generation**: Runs `colabfold_batch` with persistent XLA compilation caching (`.jax_cache`) and local `.a3m` MSA caching (`.msa_cache`, including a `SINGLE_SEQUENCE_LIGANDS` peptide mode that precomputes only the target MSA). Also provides `run_reference_screen` for screening candidates against a reference binder in a single `colabfold_batch` invocation, and process-group early termination in tournament mode.
+2. **Analysis**: Filters generated models by `MIN_PLDDT` (and computes unbiased `ca_mean_plddt` alongside `ptm`/`iptm`). Optimizes an interface heavy-atom distance threshold (2.0 Å to 8.0 Å) via vectorized plateau-midpoint selection to maximize discrimination of singly bound states.
+3. **Visualization**: Tallies binding states, lists output files for each state, displays colorblind-safe match charts, and renders the highest-confidence winning structure inline using `py3Dmol`.
 
 ## Development & Testing
 
